@@ -1,0 +1,8 @@
+dom
+mesto
+novice
+pomoc
+posta
+storitev
+trg
+trgovina

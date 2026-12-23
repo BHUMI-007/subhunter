@@ -1,0 +1,8 @@
+ajutor
+casa
+magazin
+oras
+piata
+posta
+serviciu
+stiri

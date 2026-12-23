@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>SubHunter</title>
+<style>
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  background: #ffffff;
+  color: #111111;
+  font-family: Arial, Helvetica, sans-serif;
+}
+.wrap {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 60px 20px;
+}
+h1 {
+  font-size: 22px;
+  margin: 0 0 4px 0;
+  letter-spacing: 0.5px;
+}
+p.sub {
+  margin: 0 0 30px 0;
+  color: #555555;
+  font-size: 14px;
+}
+.row {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+input[type="text"] {
+  flex: 1;
+  padding: 10px 12px;
+  border: 1px solid #cccccc;
+  font-size: 14px;
+  color: #111111;
+}
+input[type="text"]:focus {
+  outline: none;
+  border-color: #111111;
+}
+button {
+  padding: 10px 18px;
+  background: #111111;
+  color: #ffffff;
+  border: none;
+  font-size: 14px;
+  cursor: pointer;
+}
+button:disabled {
+  background: #999999;
+  cursor: not-allowed;
+}
+.opts {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 24px;
+  font-size: 13px;
+  color: #333333;
+}
+.status {
+  font-size: 13px;
+  color: #555555;
+  margin-bottom: 16px;
+  min-height: 18px;
+}
+.counts {
+  display: flex;
+  gap: 18px;
+  font-size: 13px;
+  margin-bottom: 18px;
+  color: #333333;
+}
+.counts span b {
+  color: #111111;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+th, td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid #eeeeee;
+}
+th {
+  color: #666666;
+  font-weight: normal;
+  border-bottom: 1px solid #dddddd;
+}
+tr:hover td {
+  background: #fafafa;
+}
+.empty {
+  color: #888888;
+  font-size: 13px;
+  padding: 20px 0;
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>SubHunter</h1>
+  <p class="sub">subdomain enumeration - crt.sh + virustotal + dns bruteforce</p>
+
+  <div class="row">
+    <input type="text" id="domain" placeholder="example.com">
+    <button id="scanBtn">Scan</button>
+  </div>
+
+  <div class="opts">
+    <input type="checkbox" id="brute">
+    <label for="brute">include active dns brute-force</label>
+  </div>
+
+  <div class="status" id="status"></div>
+
+  <div class="counts" id="counts" style="display:none">
+    <span>crt.sh: <b id="crtCount">0</b></span>
+    <span>virustotal: <b id="vtCount">0</b></span>
+    <span>bruteforce: <b id="bruteCount">0</b></span>
+    <span>total: <b id="totalCount">0</b></span>
+  </div>
+
+  <table id="resultsTable" style="display:none">
+    <thead>
+      <tr><th>#</th><th>subdomain</th></tr>
+    </thead>
+    <tbody id="resultsBody"></tbody>
+  </table>
+
+  <div class="empty" id="emptyMsg" style="display:none">no subdomains found</div>
+</div>
+
+<script>
+const domainInput = document.getElementById("domain");
+const scanBtn = document.getElementById("scanBtn");
+const bruteCheckbox = document.getElementById("brute");
+const statusEl = document.getElementById("status");
+const countsEl = document.getElementById("counts");
+const tableEl = document.getElementById("resultsTable");
+const bodyEl = document.getElementById("resultsBody");
+const emptyEl = document.getElementById("emptyMsg");
+
+function resetResults() {
+  countsEl.style.display = "none";
+  tableEl.style.display = "none";
+  emptyEl.style.display = "none";
+  bodyEl.innerHTML = "";
+}
+
+async function runScan() {
+  const domain = domainInput.value.trim();
+  if (!domain) {
+    statusEl.textContent = "enter a domain first";
+    return;
+  }
+
+  resetResults();
+  scanBtn.disabled = true;
+  statusEl.textContent = "scanning " + domain + " ...";
+
+  try {
+    const res = await fetch("/scan", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ domain: domain, brute: bruteCheckbox.checked })
+    });
+
+    const data = await res.json();
+
+    if (!res.ok) {
+      statusEl.textContent = data.error || "something went wrong";
+      scanBtn.disabled = false;
+      return;
+    }
+
+    statusEl.textContent = "done";
+    document.getElementById("crtCount").textContent = data.crtsh_count;
+    document.getElementById("vtCount").textContent = data.vt_count;
+    document.getElementById("bruteCount").textContent = data.brute_count;
+    document.getElementById("totalCount").textContent = data.total;
+    countsEl.style.display = "flex";
+
+    if (data.subdomains.length === 0) {
+      emptyEl.style.display = "block";
+    } else {
+      data.subdomains.forEach((sub, i) => {
+        const tr = document.createElement("tr");
+        tr.innerHTML = "<td>" + (i + 1) + "</td><td>" + sub + "</td>";
+        bodyEl.appendChild(tr);
+      });
+      tableEl.style.display = "table";
+    }
+  } catch (err) {
+    statusEl.textContent = "could not reach the server";
+  }
+
+  scanBtn.disabled = false;
+}
+
+scanBtn.addEventListener("click", runScan);
+domainInput.addEventListener("keydown", (e) => {
+  if (e.key === "Enter") runScan();
+});
+</script>
+</body>
+</html>

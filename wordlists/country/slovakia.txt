@@ -1,0 +1,8 @@
+dom
+mesto
+obchod
+pomoc
+posta
+sluzba
+spravy
+trh

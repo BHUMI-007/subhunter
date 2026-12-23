@@ -1,0 +1,16 @@
+aide
+boutique
+courrier
+dienst
+huis
+hulp
+maison
+marche
+markt
+nieuws
+nouvelles
+post
+service
+stad
+ville
+winkel

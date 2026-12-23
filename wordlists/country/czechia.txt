@@ -1,0 +1,8 @@
+dum
+mesto
+obchod
+pomoc
+posta
+sluzba
+trh
+zpravy

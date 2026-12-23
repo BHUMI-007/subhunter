@@ -1,0 +1,8 @@
+apu
+kauppa
+kaupunki
+koti
+palvelu
+posti
+tori
+uutiset

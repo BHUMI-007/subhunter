@@ -1,0 +1,8 @@
+miestas
+namai
+naujienos
+pagalba
+parduotuve
+paslauga
+pastas
+turgus

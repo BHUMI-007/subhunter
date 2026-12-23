@@ -1,0 +1,8 @@
+bolt
+haz
+hirek
+piac
+posta
+segitseg
+szolgaltatas
+varos

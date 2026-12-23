@@ -1,0 +1,8 @@
+grad
+kuca
+pijaca
+pomoc
+posta
+prodavnica
+usluga
+vesti

@@ -1,0 +1,8 @@
+dienst
+haus
+hilfe
+laden
+markt
+nachrichten
+post
+stadt

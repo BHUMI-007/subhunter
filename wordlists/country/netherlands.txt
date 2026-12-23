@@ -1,0 +1,8 @@
+dienst
+huis
+hulp
+markt
+nieuws
+post
+stad
+winkel

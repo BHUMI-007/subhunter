@@ -1,0 +1,8 @@
+ev
+haber
+hizmet
+magaza
+pazar
+posta
+sehir
+yardim

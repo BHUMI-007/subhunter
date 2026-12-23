@@ -1,0 +1,8 @@
+dom
+gorod
+magazin
+novosti
+pochta
+pomosch
+rynok
+sluzhba

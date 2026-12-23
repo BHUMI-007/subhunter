@@ -1,0 +1,8 @@
+majas
+pakalpojums
+palidziba
+pasts
+pilseta
+tirgus
+veikals
+zinas

@@ -1,0 +1,8 @@
+dom
+grad
+magazin
+novini
+pazar
+pomosht
+poshta
+usluga

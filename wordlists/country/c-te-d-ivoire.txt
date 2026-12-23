@@ -1,0 +1,8 @@
+aide
+boutique
+courrier
+maison
+marche
+nouvelles
+service
+ville

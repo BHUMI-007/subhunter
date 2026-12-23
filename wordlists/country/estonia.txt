@@ -1,0 +1,8 @@
+abi
+kodu
+linn
+pood
+post
+teenus
+turg
+uudised

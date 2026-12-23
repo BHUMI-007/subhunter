@@ -1,0 +1,8 @@
+dom
+miasto
+poczta
+pomoc
+rynek
+sklep
+usluga
+wiadomosci

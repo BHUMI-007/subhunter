@@ -1,0 +1,8 @@
+ayuda
+casa
+ciudad
+correo
+mercado
+noticias
+servicio
+tienda

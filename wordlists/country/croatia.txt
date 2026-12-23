@@ -1,0 +1,8 @@
+grad
+kuca
+pomoc
+posta
+trgovina
+trznica
+usluga
+vijesti
